@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Soil Analysis</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>🌱 Soil Analysis</h2>
+
+<input id="location" placeholder="Farm Location">
+<input id="ph" placeholder="Soil pH">
+<input id="moisture" placeholder="Moisture %">
+<input id="nitrogen" placeholder="Nitrogen (N)">
+<input id="phosphorus" placeholder="Phosphorus (P)">
+<input id="potassium" placeholder="Potassium (K)">
+
+<button onclick="analyzeSoil()">Analyze Soil</button>
+
+<h3 id="soilResult"></h3>
+<h3 id="cropResult"></h3>
+<h3 id="treatmentResult"></h3>
+
+<script>
+
+function analyzeSoil(){
+
+let ph=parseFloat(document.getElementById("ph").value)
+let moisture=parseFloat(document.getElementById("moisture").value)
+let N=parseFloat(document.getElementById("nitrogen").value)
+let P=parseFloat(document.getElementById("phosphorus").value)
+let K=parseFloat(document.getElementById("potassium").value)
+
+let soilMessage=""
+let cropMessage=""
+let treatment=""
+
+if(ph<6){
+soilMessage="Soil is acidic"
+cropMessage="Recommended Crops: Potato, Tea"
+}
+else if(ph<=7){
+soilMessage="Soil is neutral"
+cropMessage="Recommended Crops: Rice, Wheat, Vegetables"
+}
+else{
+soilMessage="Soil is alkaline"
+cropMessage="Recommended Crops: Mustard, Barley"
+}
+
+if(N<200){
+treatment+= "Nitrogen Deficiency<br>Organic: Compost, Vermicompost<br>Inorganic: Urea fertilizer<br><br>"
+}
+
+if(P<20){
+treatment+= "Phosphorus Deficiency<br>Organic: Bone meal<br>Inorganic: Super phosphate<br><br>"
+}
+
+if(K<150){
+treatment+= "Potassium Deficiency<br>Organic: Wood ash<br>Inorganic: Potash fertilizer<br><br>"
+}
+
+document.getElementById("soilResult").innerHTML=soilMessage
+document.getElementById("cropResult").innerHTML=cropMessage
+document.getElementById("treatmentResult").innerHTML=treatment
+
+}
+
+</script>
+
+</body>
+
+</html>

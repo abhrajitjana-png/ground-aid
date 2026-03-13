@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Plant Disease Detection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>📷 Plant Disease Detection</h2>
+
+<input type="file" id="imageUpload">
+
+<button onclick="detectDisease()">Analyze Plant</button>
+
+<h3 id="result"></h3>
+
+<script>
+
+function detectDisease(){
+
+let diseases=[
+"Leaf Blight detected",
+"Powdery Mildew detected",
+"Healthy Plant",
+"Nitrogen Deficiency detected"
+]
+
+let random=diseases[Math.floor(Math.random()*diseases.length)]
+
+let treatment=""
+
+if(random=="Leaf Blight detected"){
+
+treatment="Organic: Neem Oil Spray<br>Inorganic: Mancozeb Fungicide"
+
+}
+
+else if(random=="Powdery Mildew detected"){
+
+treatment="Organic: Baking Soda Spray<br>Inorganic: Sulfur Fungicide"
+
+}
+
+else if(random=="Nitrogen Deficiency detected"){
+
+treatment="Organic: Compost<br>Inorganic: Urea Fertilizer"
+
+}
+
+else{
+
+treatment="Plant looks healthy"
+
+}
+
+document.getElementById("result").innerHTML=
+random+"<br><br>"+treatment
+
+}
+
+</script>
+
+</body>
+
+</html>

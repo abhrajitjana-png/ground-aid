@@ -1,0 +1,15 @@
+{
+"West Bengal":{
+"ph_range":"5.0 - 7.5",
+"moisture":"20% - 45%",
+"N":"150 - 350 kg/ha",
+"P":"10 - 40 kg/ha",
+"K":"120 - 300 kg/ha",
+"soil_types":[
+"Alluvial",
+"Laterite",
+"Terai",
+"Coastal Saline"
+]
+}
+}
